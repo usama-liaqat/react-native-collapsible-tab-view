@@ -17,7 +17,7 @@ import {
 } from 'react-native'
 import { ContainerRef, RefComponent } from 'react-native-collapsible-tab-view'
 import { PagerViewOnPageScrollEvent } from 'react-native-pager-view'
-import Animated, {
+import {
   cancelAnimation,
   useAnimatedReaction,
   useAnimatedRef,
@@ -30,6 +30,7 @@ import Animated, {
   useHandler,
   AnimatedRef,
   Extrapolation,
+  SharedValue,
 } from 'react-native-reanimated'
 import { runOnJS, runOnUI } from 'react-native-worklets'
 import { useDeepCompareMemo } from 'use-deep-compare'
@@ -133,7 +134,7 @@ export function useLayoutHeight(initialHeight: number = 0) {
         setHeight(latestHeight)
       }
     },
-    [height, setHeight]
+    [height]
   )
   return [height, getHeight] as const
 }
@@ -613,9 +614,7 @@ export function useAfterMountEffect(
   return onLayoutOut
 }
 
-export function useConvertAnimatedToValue<T>(
-  animatedValue: Animated.SharedValue<T>
-) {
+export function useConvertAnimatedToValue<T>(animatedValue: SharedValue<T>) {
   const [value, setValue] = useState<T>(animatedValue.value)
 
   useAnimatedReaction(
@@ -637,7 +636,7 @@ export interface HeaderMeasurements {
   /**
    * Animated value that represents the current Y translation of the header
    */
-  top: Animated.SharedValue<number>
+  top: SharedValue<number>
   /**
    * Animated value that represents the height of the header
    */
@@ -655,7 +654,7 @@ export function useHeaderMeasurements(): HeaderMeasurements {
 /**
  * Returns the vertical scroll position of the current tab as an Animated SharedValue
  */
-export function useCurrentTabScrollY(): Animated.SharedValue<number> {
+export function useCurrentTabScrollY(): SharedValue<number> {
   const { scrollYCurrent } = useTabsContext()
   return scrollYCurrent
 }
