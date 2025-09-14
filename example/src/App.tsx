@@ -5,13 +5,13 @@ import {
   Platform,
   ScrollView,
   StatusBar,
-  SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
   DimensionValue,
 } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 import AndroidSharedPullToRefresh from './AndroidSharedPullToRefresh'
 import AnimatedHeader from './AnimatedHeader'
